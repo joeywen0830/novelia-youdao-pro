@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Novelia Pro · 書籤安裝</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.6 system-ui,sans-serif;--accent:#118461}body{margin:0;background:#f2f7f4;color:#20362e}main{max-width:760px;margin:0 auto;padding:54px 22px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 12px}h2{font-size:18px;margin:24px 0 8px}.card{background:white;border:1px solid #d6e3dc;border-radius:16px;padding:24px;margin:24px 0;box-shadow:0 8px 26px #20362e0a}.row{display:flex;gap:10px;flex-wrap:wrap}button,a.action{font:inherit;font-weight:650;padding:10px 15px;border:1px solid #b8d4c5;border-radius:8px;cursor:pointer;background:white;color:#12664e;text-decoration:none}button.primary,a.primary{background:#12664e;color:white;border-color:#12664e}textarea{box-sizing:border-box;width:100%;min-height:84px;padding:10px;border:1px solid #b8d4c5;border-radius:8px;font:12px monospace;resize:vertical}small{color:#50665b}#status{font-size:14px;margin:12px 0}a{color:#12664e}@media(prefers-color-scheme:dark){body{background:#141c1a;color:#e8f4ee}.card{background:#1f2d28;border-color:#354b43}small{color:#abc3b8}a,button,a.action{color:#92e4c5}button,a.action{background:#243b31}textarea{background:#172520;color:#e8f4ee}button.primary,a.primary{color:#fff;background:#12664e}}
+</style></head><body><main><h1>Novelia Pro</h1><p>有道智慧翻譯助手 · GitHub Pages 同步書籤</p>
+<section class="card"><h2 style="margin-top:0">安裝書籤</h2><p>將綠色按鈕拖曳至 Chrome 書籤列，或者下載書籤 HTML 匯入。</p><div class="row"><a class="action primary" id="bookmark" draggable="true" href="#">有道智慧更新 Pro</a><button id="import">下載匯入檔</button><button id="copy">複製網址</button></div><p id="status" role="status">正在檢查版本…</p><small>手動新增：將下列完整網址貼到書籤的「網址」欄位。</small><textarea id="code" readonly spellcheck="false"></textarea></section>
+<section class="card"><h2 style="margin-top:0">使用方式</h2><ol><li>開啟 <a href="https://n.novelia.cc/favorite/local/default" target="_blank" rel="noopener noreferrer">Novelia 本地小說收藏頁</a> 並登入。</li><li>點擊已安裝的書籤，確認掃描結果。</li><li>按下開始／繼續。程式會自行從此 Pages 讀取最新版本。</li></ol><p>首次或其他裝置均無須選擇 JS 檔案。Chrome 書籤應儲存於 Google 帳戶；個人設定及翻譯紀錄仍在各裝置本機。</p><small>若原站 CSP 阻擋跨站腳本，請使用本機書籤備用版；不要停用網站安全保護。只安裝自己信任的 GitHub 儲存庫版本。</small></section></main>
+<script>
+'use strict';
+const sri='sha256-QEGCIyzNkZJZ3BZbMQFcocAuflr0OLHq3QYhbMQFjvQ=';
+function start(u,h){if(location.origin!=='https://n.novelia.cc'||!/^\/favorite\/local(?:\/|$)/.test(location.pathname)){alert('請先開啟 Novelia 本地小說收藏頁');return}if(document.querySelector('script[data-novelia-boot]'))return;const s=document.createElement('script');s.src=u;s.integrity=h;s.crossOrigin='anonymous';s.referrerPolicy='no-referrer';s.dataset.noveliaBoot='1';s.onload=()=>s.remove();s.onerror=()=>{s.remove();alert('Novelia Pro 無法載入：請確認 GitHub Pages 網址與原站安全政策。')};document.head.append(s)}
+const base=new URL('.',location.href),u=new URL('bootstrap-v1.js',base).href;
+const code='javascript:'+encodeURIComponent('void('+start.toString()+')('+JSON.stringify(u)+','+JSON.stringify(sri)+');');
+const $=s=>document.getElementById(s),st=t=>$('status').textContent=t;
+if(location.protocol!=='https:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'){st('請先將此資料夾部署至 HTTPS GitHub Pages，不要直接開啟本機檔案。');$('import').disabled=$('copy').disabled=true}else{
+ const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;');
+ $('bookmark').href=code;$('bookmark').onclick=e=>{e.preventDefault();st('請拖曳至書籤列，或下載匯入檔。')};
+ $('code').value=code;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);st('已複製書籤網址')}catch{$('code').select();st('請按 Ctrl+C 複製')}};
+ $('import').onclick=()=>{const html='<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n<DT><A HREF="'+esc(code)+'">有道智慧更新 Pro（GitHub）</A>\n</DL><p>';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='Novelia_Pro_GitHub_Bookmark.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ fetch(new URL('manifest.json',base),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(m=>st('目前版本 V'+m.version+' · 書籤網址 '+code.length+' 字元')).catch(e=>st('版本清單不可用：'+e.message))
+}
+</script></body></html>
