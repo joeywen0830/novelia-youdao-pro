@@ -1,7 +1,7 @@
 {
-  "version": "1.1.0",
-  "file": "releases/NTM-v1.1.0.zip",
-  "sha256": "2fa8f9897e6837d07d5d676cca11209a95a0c700487ae855d9554561ba6b6fdd",
+  "version": "1.2.0",
+  "file": "releases/NTM-v1.2.0.zip",
+  "sha256": "2260c929d0b427e51b0220fb3a9dc632d22b973da3dead7d6cf0e217268df506",
   "youdao_core": "2.0.0",
-  "notes": "GitHub migration, update checker, Windows updater and rollback"
+  "notes": "Smart bookmarklet for Sakura and Youdao. Local updater preserved."
 }
